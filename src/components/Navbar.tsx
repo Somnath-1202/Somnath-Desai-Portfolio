@@ -19,10 +19,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [showNavAvatar, setShowNavAvatar] = useState(false);
-  const [isLight, setIsLight] = useState(() => {
-    if (typeof document === 'undefined') return false;
-    return document.documentElement.classList.contains('light');
-  });
+  const [isLight, setIsLight] = useState(false);
 
   const toggleTheme = () => {
     const nextLight = !isLight;
@@ -30,19 +27,9 @@ export function Navbar() {
     if (nextLight) {
       document.documentElement.classList.remove('dark');
       document.documentElement.classList.add('light');
-      try {
-        localStorage.setItem('sud_theme', 'light');
-      } catch {
-        // Ignore storage errors
-      }
     } else {
       document.documentElement.classList.remove('light');
       document.documentElement.classList.add('dark');
-      try {
-        localStorage.setItem('sud_theme', 'dark');
-      } catch {
-        // Ignore storage errors
-      }
     }
   };
 
