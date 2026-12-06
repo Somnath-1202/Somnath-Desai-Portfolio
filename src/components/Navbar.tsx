@@ -213,15 +213,36 @@ export function Navbar() {
 
             {/* Right Actions */}
             <div className="flex items-center gap-2.5">
-              <button
+              <motion.button
                 type="button"
                 onClick={toggleTheme}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.96 }}
                 aria-label={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
                 title={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-300"
+                className={`group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border px-3.5 py-1.5 text-xs font-semibold transition duration-300 ${
+                  isLight
+                    ? 'border-indigo-500/35 bg-indigo-500/10 text-indigo-700 shadow-[0_0_18px_rgba(99,102,241,0.22)] hover:border-indigo-500/60 hover:bg-indigo-500/20'
+                    : 'border-amber-300/50 bg-gradient-to-r from-amber-400/15 via-orange-400/10 to-cyan-400/15 text-amber-200 shadow-[0_0_20px_rgba(251,191,36,0.28)] hover:border-amber-300 hover:shadow-[0_0_28px_rgba(251,191,36,0.45)]'
+                }`}
               >
-                {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4 text-amber-300" />}
-              </button>
+                <motion.span
+                  animate={{ rotate: isLight ? [0, -10, 0] : [0, 360] }}
+                  transition={
+                    isLight
+                      ? { duration: 3, repeat: Infinity, ease: 'easeInOut' }
+                      : { duration: 10, repeat: Infinity, ease: 'linear' }
+                  }
+                  className="inline-flex"
+                >
+                  {isLight ? (
+                    <Moon className="h-3.5 w-3.5 text-indigo-600" />
+                  ) : (
+                    <Sun className="h-3.5 w-3.5 text-amber-300 drop-shadow-[0_0_6px_rgba(251,191,36,0.9)]" />
+                  )}
+                </motion.span>
+                <span>{isLight ? 'Dark' : 'Light'}</span>
+              </motion.button>
 
               <a
                 href={PORTFOLIO_CONFIG.resumePdfUrl}
