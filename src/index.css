@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #050814;
+    color: #e2e8f0;
+    scroll-behavior: smooth;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.light {
+    background-color: #f4f7fb;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* Custom sleek scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050814;
+  }
+  html.light ::-webkit-scrollbar-track {
+    background: #e2e8f0;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(56, 189, 248, 0.28);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(56, 189, 248, 0.5);
+  }
+}
+
+/* Selective Glassmorphism & Futuristic Surfaces */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.72), rgba(8, 13, 30, 0.88));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-pill {
+  background: rgba(10, 16, 35, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, #22d3ee 0%, #60a5fa 45%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* =========================================================
+   LIGHT MODE THEME OVERRIDES (High-Contrast Editorial UI)
+   ========================================================= */
+html.light body {
+  background-color: #f4f7fb !important;
+  color: #0f172a !important;
+}
+
+html.light .bg-\[\#050814\],
+html.light .bg-\[\#030612\]\/90 {
+  background-color: #f4f7fb !important;
+}
+
+html.light .bg-\[\#050814\]\/40 {
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html.light .bg-\[\#050814\]\/80 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html.light .bg-\[\#060b1b\],
+html.light .bg-\[\#060b1b\]\/80,
+html.light .bg-\[\#070d1f\] {
+  background-color: #edf2f9 !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html.light .glass-panel {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(241, 245, 249, 0.9)) !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  box-shadow: 0 18px 40px -20px rgba(15, 23, 42, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+html.light .glass-pill {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.15) !important;
+}
+
+html.light .text-gradient {
+  background: linear-gradient(120deg, #0284c7 0%, #2563eb 50%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html.light .grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.07) 1px, transparent 1px);
+}
+
+/* Crisp text contrast in Light Mode */
+html.light .text-white {
+  color: #0f172a !important;
+}
+html.light .text-slate-100 {
+  color: #0f172a !important;
+}
+html.light .text-slate-200 {
+  color: #1e293b !important;
+}
+html.light .text-slate-300 {
+  color: #334155 !important;
+}
+html.light .text-slate-400 {
+  color: #475569 !important;
+}
+html.light .text-cyan-300,
+html.light .text-cyan-200 {
+  color: #0284c7 !important;
+}
+html.light .text-blue-300,
+html.light .text-blue-200 {
+  color: #2563eb !important;
+}
+html.light .text-violet-300,
+html.light .text-violet-200 {
+  color: #7c3aed !important;
+}
+html.light .text-amber-300,
+html.light .text-amber-200,
+html.light .text-amber-200\/90 {
+  color: #b45309 !important;
+}
+html.light .text-emerald-300,
+html.light .text-emerald-200 {
+  color: #047857 !important;
+}
+
+/* Preserve dark text on gradient primary CTA buttons in Light Mode */
+html.light .text-slate-950 {
+  color: #ffffff !important;
+}
+
+html.light .border-white\/10,
+html.light .border-white\/15,
+html.light .border-white\/8 {
+  border-color: rgba(15, 23, 42, 0.11) !important;
+}
+
+html.light .bg-white\/5,
+html.light .bg-white\/\[0\.03\],
+html.light .bg-white\/\[0\.04\] {
+  background-color: rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Preserve dark cinematic intro even when Light Mode is active */
+html.light [data-intro-dark] .text-white {
+  color: #ffffff !important;
+}
+html.light [data-intro-dark] .text-slate-300 {
+  color: #cbd5e1 !important;
+}
+html.light [data-intro-dark] .text-cyan-300 {
+  color: #67e8f9 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
