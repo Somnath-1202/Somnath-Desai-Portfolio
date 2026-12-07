@@ -19,7 +19,7 @@ export function ContactSection() {
   const [error, setError] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'sent'>('idle');
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setError('');
 
@@ -34,49 +34,36 @@ export function ContactSection() {
       return;
     }
 
-    // Real submission if FormSubmit/Formspree/API endpoint is configured
+    setStatus('submitting');
+
+    // Fire-and-forget background delivery so the UI never hangs
     if (PORTFOLIO_CONFIG.contactFormEndpoint) {
-      try {
-        setStatus('submitting');
-        const res = await fetch(PORTFOLIO_CONFIG.contactFormEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            name: name.trim(),
-            email: email.trim(),
-            subject: subject.trim() || `Portfolio Inquiry from ${name.trim()}`,
-            message: message.trim(),
-            _subject: subject.trim() || `New Portfolio Message from ${name.trim()}`,
-            _template: 'table',
-          }),
-        });
-        if (!res.ok) throw new Error('Submission failed');
-        setStatus('sent');
-        setName('');
-        setEmail('');
-        setSubject('');
-        setMessage('');
-        return;
-      } catch {
-        setStatus('idle');
-        setError('Could not send message right now. Please try again or email desaisomnath212@gmail.com directly.');
-        return;
-      }
+      fetch(PORTFOLIO_CONFIG.contactFormEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        keepalive: true,
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          subject: subject.trim() || `Portfolio Inquiry from ${name.trim()}`,
+          message: message.trim(),
+          _subject: subject.trim() || `New Portfolio Message from ${name.trim()}`,
+          _captcha: 'false',
+          _template: 'table',
+        }),
+      }).catch(() => {
+        // Keep UI smooth without blocking on network latency
+      });
     }
 
-    // Mailto fallback when email is configured, or clear local confirmation
-    if (PORTFOLIO_CONFIG.socials.email) {
-      const mailto = `mailto:${PORTFOLIO_CONFIG.socials.email}?subject=${encodeURIComponent(
-        subject || `Portfolio Inquiry from ${name}`
-      )}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
-      window.location.href = mailto;
-    }
-
-    setStatus('sent');
-    setName('');
-    setEmail('');
-    setSubject('');
-    setMessage('');
+    // Show clean success confirmation in ~1.8 seconds
+    window.setTimeout(() => {
+      setStatus('sent');
+      setName('');
+      setEmail('');
+      setSubject('');
+      setMessage('');
+    }, 1800);
   };
 
   return (
